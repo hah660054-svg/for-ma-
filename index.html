@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>မမအတွက် 💕</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Padauk & Noto Sans Myanmar for crisp, clean Burmese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Typography & Smooth Reset */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-color: #1a0b2e;
+            color: #ffffff;
+        }
+
+        /* Background Containers with Smooth Crossfade */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 1.2s ease-in-out, transform 8s ease-out;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            transition: background 1.2s ease-in-out;
+        }
+
+        /* Page 1 & 2 Overlay: Soft romantic violet-dark tint for readability */
+        .overlay-soft {
+            background: radial-gradient(circle at center, rgba(35, 15, 58, 0.55) 0%, rgba(18, 7, 34, 0.82) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
+        /* Page 3 Overlay: Deep dreamy romantic twilight tint */
+        .overlay-romantic {
+            background: linear-gradient(180deg, rgba(22, 8, 38, 0.65) 0%, rgba(38, 12, 54, 0.78) 50%, rgba(15, 5, 28, 0.88) 100%);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        /* Glassmorphism Card Styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Romantic Glass Card for Page 3 */
+        .romantic-card {
+            background: linear-gradient(145deg, rgba(255, 240, 248, 0.14) 0%, rgba(186, 104, 200, 0.12) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 192, 224, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(244, 114, 182, 0.2);
+        }
+
+        /* Page Transitions */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Floating Gentle Animation for Stickers */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .sticker-float {
+            animation: floatGentle 3s ease-in-out infinite;
+        }
+
+        /* Shake & Error Glitch Effect */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px) rotate(-1deg); }
+            30% { transform: translateX(10px) rotate(1deg); }
+            45% { transform: translateX(-8px); }
+            60% { transform: translateX(8px); }
+            75% { transform: translateX(-4px); }
+            90% { transform: translateX(4px); }
+        }
+        .shake-anim {
+            animation: shakeError 0.55s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Romantic Line-by-Line Reveal for Page 3 */
+        .letter-line {
+            opacity: 0;
+            transform: translateY(18px);
+            filter: blur(4px);
+            transition: opacity 1.1s ease-out, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), filter 1.1s ease-out;
+        }
+
+        .letter-line.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* Title Glow Effect */
+        .romantic-title-glow {
+            text-shadow: 0 0 18px rgba(244, 114, 182, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Button Hover & Active Tactile Feel */
+        .btn-love {
+            background: linear-gradient(135deg, #ec4899 0%, #d946ef 100%);
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-love:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 12px 30px rgba(236, 72, 153, 0.65);
+        }
+        .btn-love:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* Custom Scrollbar for Page 3 on smaller screens */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 114, 182, 0.45);
+            border-radius: 9999px;
+        }
+
+        /* Floating Petals / Hearts Canvas */
+        #romantic-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <!-- Background Layers -->
+    <div id="bg-page12" class="bg-layer opacity-100"
+         style="background-image: url('https://thumbs.dreamstime.com/b/purple-flower-green-stem-purple-flower-green-stem-flower-surrounded-other-purple-flowers-image-has-352115600.jpg?w=576');">
+    </div>
+    <div id="bg-page3" class="bg-layer opacity-0"
+         style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgeWx9E4DSTaoueLFosrPjosZYcUNgmokCI9aO0KxZ6SnqptjFusHdSjym&s=10');">
+    </div>
+    <div id="bg-overlay" class="bg-overlay overlay-soft"></div>
+
+    <!-- Ambient Romantic Particles Canvas -->
+    <canvas id="romantic-canvas"></canvas>
+
+    <!-- Custom Error Toast / Modal Notification (Replaces alert) -->
+    <div id="error-banner" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-red-600/95 border border-red-300/60 text-white shadow-2xl backdrop-blur-md transition-all duration-300">
+        <svg class="w-6 h-6 text-red-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <span class="font-bold tracking-wide text-sm sm:text-base">ERROR! ဒီခလုတ်ကို နှိပ်ခွင့်မရှိပါဘူးနော် 😜</span>
+    </div>
+
+    <!-- ==========================================
+         PAGE 1: မမအတွက် (Interactive Question)
+         ========================================== -->
+    <main id="page-1" class="page-section active relative z-10 w-full max-w-md flex-col items-center">
+        <div id="card-1" class="glass-card w-full rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center">
+            
+            <!-- ခေါင်းစဉ် -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-pink-200 tracking-wide mb-5 romantic-title-glow">
+                မမအတွက်
+            </h1>
+
+            <!-- Sticker (ခေါင်းစဉ်နဲ့ စာသားကြား) -->
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-white/10 border border-white/20 p-2 mb-6 flex items-center justify-center shadow-inner overflow-hidden sticker-float">
+                <img id="p1-sticker"
+                     src="https://media.tenor.com/0cNM_9li440AAAAj/dudu-giving-flowers-bubu-flowers.gif"
+                     alt="Sticker for Mama"
+                     onerror="this.src='https://placehold.co/200x200/4c1d95/fbcfe8?text=💕'"
+                     class="w-full h-full object-contain rounded-xl transition-all duration-300">
+            </div>
+
+            <!-- အလယ်က စာသား -->
+            <p id="p1-message" class="text-base sm:text-lg leading-relaxed sm:leading-loose text-white/95 font-medium mb-8 px-1 transition-all duration-300">
+                ချစ်ရတဲ့မမယေ သားကိုဂရုစိုက်ပေးချစ်ပေးတဲ့အတွက်ကျေးဇူးပါနော် မမနော်သားအရမ်းချစ်တယ် မမရောသားကိုချစ်လားဟင်
+            </p>
+
+            <!-- ခလုတ်နှစ်ခု -->
+            <div id="p1-btn-group" class="w-full flex items-center justify-center gap-4 min-h-[54px]">
+                <button id="btn-yes"
+                        onclick="goToPage2()"
+                        class="btn-love px-7 py-3 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer select-none">
+                    ချစ်တယ်
+                </button>
+
+                <button id="btn-no"
+                        onclick="handleNoClick()"
+                        class="btn-no px-6 py-3 rounded-2xl text-pink-100 font-semibold text-base sm:text-lg tracking-wide cursor-pointer select-none">
+                    မချစ်ဘူး
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         PAGE 2: ချစ်တယ် နှိပ်ပြီးနောက် စာမျက်နှာ
+         ========================================== -->
+    <section id="page-2" class="page-section relative z-10 w-full max-w-md flex-col items-center">
+        <div class="glass-card w-full rounded-3xl p-7 sm:p-9 flex flex-col items-center text-center">
+            
+            <!-- Sticker (ခေါင်းစဉ်မပါ) -->
+            <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl bg-white/10 border border-white/25 p-2.5 mb-6 flex items-center justify-center shadow-lg overflow-hidden sticker-float">
+                <img src="https://media.tenor.com/rv8nXaTih6gAAAAi/masha-and-the-bear-good-for-you.gif"
+                     alt="Happy Sticker"
+                     onerror="this.src='https://placehold.co/200x200/701a75/fbcfe8?text=😘'"
+                     class="w-full h-full object-contain rounded-xl">
+            </div>
+
+            <!-- စာသား -->
+            <div class="space-y-3 mb-8 px-2">
+                <p class="text-lg sm:text-xl leading-relaxed text-pink-100 font-semibold">
+                    ဟီးးးမမသားကိုချစ်တာသိတယ်
+                </p>
+                <p class="text-xl sm:text-2xl leading-relaxed text-pink-300 font-bold romantic-title-glow">
+                    အာဘွားမမ အာ......ဘွားးးးး
+                </p>
+            </div>
+
+            <!-- ဆက်သွားရန် ခလုတ် -->
+            <button onclick="goToPage3()"
+                    class="btn-love w-full sm:w-auto px-9 py-3.5 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                <span>ဆက်သွားရန်</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: မမအတွက်စာ💕 (Romantic Final Letter)
+         ========================================== -->
+    <section id="page-3" class="page-section relative z-10 w-full max-w-xl flex-col items-center my-auto py-4">
+        <div class="romantic-card w-full rounded-3xl p-6 sm:p-10 flex flex-col items-center text-center relative overflow-hidden">
+            
+            <!-- Subtle Top Decorative Glow -->
+            <div class="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-pink-300 to-transparent opacity-75 mb-4"></div>
+
+            <!-- ခေါင်းစဉ် -->
+            <h2 class="text-2xl sm:text-3xl font-bold text-pink-200 tracking-wide mb-6 romantic-title-glow">
+                မမအတွက်စာ💕
+            </h2>
+
+            <!-- တစ်ကြောင်းချင်း ရိုမက်တစ်ဆန်ဆန် ကျလာမယ့် စာကြောင်းများ -->
+            <div id="letter-container" class="w-full space-y-3.5 sm:space-y-4 text-[15.5px] sm:text-[17.5px] leading-[1.95] text-pink-50/95 font-normal px-1 sm:px-3">
+                <p class="letter-line">
+                    “မမ လက်ကလေးကို ကိုင်ခွင့်ရတဲ့သူဟာ သားပဲ ဖြစ်ချင်တယ်
+                </p>
+                <p class="letter-line">
+                    "မမ" ပါးပြင်လေးကို နမ်းရှိုက်ခွင့်ရတဲ့သူဟာလည်း သားပဲ ဖြစ်ချင်တယ်
+                </p>
+                <p class="letter-line">
+                    ချစ်တာထက် ပိုပါတယ် "မမ"ရယ်
+                </p>
+                <p class="letter-line">
+                    အတ္တကြီးတယ်ပဲပြောပြော လောဘကြီးတယ်ပဲပြောပြော
+                </p>
+                <p class="letter-line text-lg sm:text-xl font-bold text-pink-300 py-1 romantic-title-glow">
+                    "မမ"ကို သားပဲပိုင်ချင်တာ
+                </p>
+                <p class="letter-line">
+                    ပြီးတော့လေ မမကို သားအမြဲချစ်သွားမယ်
+                </p>
+                <p class="letter-line">
+                    အသက်တွေကြီးတဲ့အထိ မမအနားမှာ အမြဲနေချင်တယ်
+                </p>
+                <p class="letter-line">
+                    မမသာ ခွင့်ပြုမယ်ဆိုရင် အေးချမ်းတဲ့ဒေသလေးမှာ မမနဲ့နှစ်ယောက်တည်း အတူတူနေချင်တယ်
+                </p>
+                <p class="letter-line">
+                    သားကိုလည်း ဂရုစိုက်ပေးလို့ ကျေးဇူးပါနော် မမ
+                </p>
+                <p class="letter-line">
+                    မမ ရည်းစားမထားချင်သေးလို့ဆိုတာ သားသိပါတယ်
+                </p>
+                <p class="letter-line font-semibold text-pink-200">
+                    ဒါပေမဲ့ တစ်နေ့ကျရင် သားကိုပဲ ရွေးချယ်ပေးပါနော်
+                </p>
+                <p class="letter-line text-lg sm:text-xl font-bold text-pink-300 pt-2 romantic-title-glow">
+                    အာဘွားမမ အရမ်းချစ်တယ်💕💐”
+                </p>
+            </div>
+
+            <!-- Subtle Bottom Decorative Line & Replay Option -->
+            <div id="letter-footer" class="letter-line mt-8 pt-4 border-t border-pink-200/20 w-full flex flex-col items-center gap-3">
+                <span class="text-xs sm:text-sm text-pink-200/80 tracking-wider">
+                    အမြဲတမ်း မမရဲ့ အနားမှာ ရှိနေမယ့် သား ❤️
+                </span>
+                <button onclick="resetToStart()"
+                        class="text-xs text-pink-200/70 hover:text-white underline underline-offset-4 transition-colors cursor-pointer">
+                    အစကနေ ပြန်ကြည့်မယ်
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ==========================================
+        // State & Assets Configuration
+        // ==========================================
+        let noClickCount = 0;
+
+        const page1Stickers = [
+            "https://media.tenor.com/0cNM_9li440AAAAj/dudu-giving-flowers-bubu-flowers.gif",
+            "https://media.tenor.com/9wwiUJ-PBwUAAAAi/dudu-sad-dudububu.gif",
+            "https://media.tenor.com/Qu6GUg0Yx90AAAAi/mocha-cry.gif"
+        ];
+
+        const p1StickerEl = document.getElementById('p1-sticker');
+        const p1MessageEl = document.getElementById('p1-message');
+        const btnNoEl = document.getElementById('btn-no');
+        const btnYesEl = document.getElementById('btn-yes');
+        const card1El = document.getElementById('card-1');
+        const errorBannerEl = document.getElementById('error-banner');
+
+        // ==========================================
+        // Page 1: "မချစ်ဘူး" Button Interaction Logic
+        // ==========================================
+        function handleNoClick() {
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                // ၁။ ပထမအကြိမ် နှိပ်ရင်: Sticker ပြောင်းမယ်၊ စာသားပြောင်းမယ်၊ ခလုတ် နေရာဝေးဝေး ရွေ့သွားမယ်
+                p1StickerEl.src = page1Stickers[1];
+                p1MessageEl.textContent = "မမနော် သားကိုမချစ်ဘူးလား";
+                p1MessageEl.classList.add("text-pink-200", "font-semibold");
+
+                moveButtonFarAway(btnNoEl);
+            } else if (noClickCount >= 2) {
+                // ၂။ ဒုတိယအကြိမ် ထပ်နှိပ်ရင်: ERROR ပေါ်မယ်၊ ခလုတ်ပျောက်သွားမယ်၊ Sticker & စာသား ပြောင်းမယ်၊ "ချစ်တယ်" အလယ်ရောက်မယ်
+                showErrorBanner();
+
+                // Card shake animation
+                card1El.classList.remove('shake-anim');
+                void card1El.offsetWidth; // trigger reflow
+                card1El.classList.add('shake-anim');
+
+                // Hide "မချစ်ဘူး" button completely
+                btnNoEl.style.display = 'none';
+
+                // Change sticker & message to Stage 3
+                p1StickerEl.src = page1Stickers[2];
+                p1MessageEl.textContent = "သားငိုမှာနော်မမ😭";
+                p1MessageEl.classList.add("text-xl", "sm:text-2xl", "font-bold", "text-pink-200");
+
+                // Center & emphasize "ချစ်တယ်" button alone
+                btnYesEl.classList.add("w-full", "max-w-[220px]", "scale-105");
+            }
+        }
+
+        // Move the "မချစ်ဘူး" button to a distant safe spot on the screen
+        function moveButtonFarAway(button) {
+            button.style.position = 'fixed';
+            button.style.zIndex = '40';
+
+            const btnRect = button.getBoundingClientRect();
+            const btnWidth = btnRect.width || 110;
+            const btnHeight = btnRect.height || 48;
+
+            const padding = 24;
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            // Pick a corner far from the center card
+            const corners = [
+                { x: padding, y: padding },
+                { x: Math.max(padding, maxX), y: padding },
+                { x: padding, y: Math.max(padding, maxY) },
+                { x: Math.max(padding, maxX), y: Math.max(padding, maxY) }
+            ];
+
+            // Choose a random corner far away
+            const chosen = corners[Math.floor(Math.random() * corners.length)];
+            button.style.left = `${chosen.x}px`;
+            button.style.top = `${chosen.y}px`;
+        }
+
+        // Show custom ERROR notification banner
+        function showErrorBanner() {
+            errorBannerEl.classList.remove('hidden');
+            errorBannerEl.classList.add('flex');
+
+            setTimeout(() => {
+                errorBannerEl.classList.add('opacity-0');
+                setTimeout(() => {
+                    errorBannerEl.classList.add('hidden');
+                    errorBannerEl.classList.remove('flex', 'opacity-0');
+                }, 300);
+            }, 2600);
+        }
+
+        // ==========================================
+        // Page Navigation Transitions
+        // ==========================================
+        function switchPage(fromId, toId) {
+            const fromEl = document.getElementById(fromId);
+            const toEl = document.getElementById(toId);
+
+            // Ensure "မချစ်ဘူး" button is hidden if user clicks "ချစ်တယ်" after moving it
+            if (fromId === 'page-1') {
+                btnNoEl.style.display = 'none';
+            }
+
+            fromEl.style.opacity = '0';
+            fromEl.style.transform = 'translateY(-14px) scale(0.98)';
+
+            setTimeout(() => {
+                fromEl.classList.remove('active');
+                toEl.classList.add('active');
+                // Trigger reflow for smooth transition
+                void toEl.offsetWidth;
+                toEl.style.opacity = '1';
+                toEl.style.transform = 'translateY(0) scale(1)';
+            }, 350);
+        }
+
+        function goToPage2() {
+            switchPage('page-1', 'page-2');
+        }
+
+        function goToPage3() {
+            // Switch background image smoothly to Page 3's romantic wallpaper
+            document.getElementById('bg-page12').style.opacity = '0';
+            document.getElementById('bg-page3').style.opacity = '1';
+            document.getElementById('bg-page3').style.transform = 'scale(1.04)';
+
+            const overlay = document.getElementById('bg-overlay');
+            overlay.classList.remove('overlay-soft');
+            overlay.classList.add('overlay-romantic');
+
+            switchPage('page-2', 'page-3');
+
+            // Start romantic line-by-line cascade reveal
+            setTimeout(() => {
+                revealLetterLines();
+            }, 500);
+
+            // Boost romantic floating petals/hearts
+            particleMode = 'romantic';
+        }
+
+        // ==========================================
+        // Page 3: Line-by-Line Romantic Reveal
+        // ==========================================
+        function revealLetterLines() {
+            const lines = document.querySelectorAll('#page-3 .letter-line');
+            lines.forEach((line, index) => {
+                setTimeout(() => {
+                    line.classList.add('revealed');
+                }, index * 850); // Smooth, readable 0.85s interval per line
+            });
+        }
+
+        // Reset back to Page 1 if Mama wants to replay
+        function resetToStart() {
+            noClickCount = 0;
+            p1StickerEl.src = page1Stickers[0];
+            p1MessageEl.textContent = "ချစ်ရတဲ့မမယေ သားကိုဂရုစိုက်ပေးချစ်ပေးတဲ့အတွက်ကျေးဇူးပါနော် မမနော်သားအရမ်းချစ်တယ် မမရောသားကိုချစ်လားဟင်";
+            p1MessageEl.className = "text-base sm:text-lg leading-relaxed sm:leading-loose text-white/95 font-medium mb-8 px-1 transition-all duration-300";
+
+            btnNoEl.style.display = 'inline-block';
+            btnNoEl.style.position = 'static';
+            btnNoEl.style.left = '';
+            btnNoEl.style.top = '';
+            btnYesEl.classList.remove("w-full", "max-w-[220px]", "scale-105");
+
+            // Reset letter lines
+            document.querySelectorAll('#page-3 .letter-line').forEach(line => {
+                line.classList.remove('revealed');
+            });
+
+            // Reset backgrounds
+            document.getElementById('bg-page3').style.opacity = '0';
+            document.getElementById('bg-page3').style.transform = 'scale(1)';
+            document.getElementById('bg-page12').style.opacity = '1';
+
+            const overlay = document.getElementById('bg-overlay');
+            overlay.classList.remove('overlay-romantic');
+            overlay.classList.add('overlay-soft');
+
+            particleMode = 'gentle';
+            switchPage('page-3', 'page-1');
+        }
+
+        // ==========================================
+        // Ambient Romantic Hearts & Petals Particle System
+        // ==========================================
+        const canvas = document.getElementById('romantic-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let particleMode = 'gentle';
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class RomanticParticle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+                this.size = Math.random() * 10 + 7;
+                this.speedY = Math.random() * 0.8 + 0.35;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.45 + 0.15;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+                this.isHeart = Math.random() > 0.35;
+            }
+
+            update() {
+                const speedMultiplier = particleMode === 'romantic' ? 1.45 : 1;
+                this.y -= this.speedY * speedMultiplier;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.6 + this.speedX;
+
+                if (this.y < -25) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = particleMode === 'romantic' ? Math.min(this.opacity * 1.4, 0.75) : this.opacity;
+                ctx.fillStyle = this.isHeart ? '#f472b6' : '#f9a8d4';
+
+                if (this.isHeart) {
+                    const s = this.size * 0.6;
+                    ctx.translate(this.x, this.y);
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.3);
+                    ctx.bezierCurveTo(0, 0, -s, 0, -s, s * 0.6);
+                    ctx.bezierCurveTo(-s, s * 1.2, 0, s * 1.6, 0, s * 2);
+                    ctx.bezierCurveTo(0, s * 1.6, s, s * 1.2, s, s * 0.6);
+                    ctx.bezierCurveTo(s, 0, 0, 0, 0, s * 0.3);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 0.25, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = window.innerWidth < 640 ? 22 : 36;
+            for (let i = 0; i < count; i++) {
+                particles.push(new RomanticParticle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function() {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
